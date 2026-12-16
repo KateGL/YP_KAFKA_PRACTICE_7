@@ -6,12 +6,12 @@ from confluent_kafka.schema_registry.avro import AvroSerializer
 from confluent_kafka.serialization import StringSerializer, SerializationContext, MessageField
 
 # --- Настройки ---
-BROKERS = "rc1a-lhsds1herdcsvu8s.mdb.yandexcloud.net:9091"
+BROKERS = "rc1d-0kurul421gfbkjv9.mdb.yandexcloud.net:9091"
 USER = "producer_1"
 PASSWORD = "producer_1"
 CA_CERT = "/usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt"
 TOPIC = "test_topic"
-SR_URL = "https://rc1a-lhsds1herdcsvu8s.mdb.yandexcloud.net:443"
+SR_URL = "https://rc1d-0kurul421gfbkjv9.mdb.yandexcloud.net:443"
 
 kafka_conf = {
     "bootstrap.servers": BROKERS,
@@ -75,3 +75,4 @@ for i in range(10):
 
 producer.flush()
 print("✅ Все сообщения отправлены")
+

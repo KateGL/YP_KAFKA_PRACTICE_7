@@ -3,12 +3,12 @@ from confluent_kafka.schema_registry import SchemaRegistryClient
 from confluent_kafka.schema_registry.avro import AvroDeserializer
 from confluent_kafka.serialization import SerializationContext, MessageField
 
-BROKERS = "rc1a-lhsds1herdcsvu8s.mdb.yandexcloud.net:9091"
+BROKERS = "rc1d-0kurul421gfbkjv9.mdb.yandexcloud.net:9091"
 USER = "consumer_1"
 PASSWORD = "consumer_1"
 CA_CERT = "/usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt"
 TOPIC = "test_topic"
-SR_URL = "https://rc1a-lhsds1herdcsvu8s.mdb.yandexcloud.net:443"
+SR_URL = "https://rc1d-0kurul421gfbkjv9.mdb.yandexcloud.net:443"
 
 kafka_conf = {
     "bootstrap.servers": BROKERS,
@@ -17,7 +17,7 @@ kafka_conf = {
     "sasl.mechanism": "SCRAM-SHA-512",
     "sasl.username": USER,
     "sasl.password": PASSWORD,
-    "group.id": "test-consumer-group-2",
+    "group.id": "test-consumer-group-1",
     "auto.offset.reset": "earliest",
     "enable.auto.commit": True,
 }

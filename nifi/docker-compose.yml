@@ -1,0 +1,32 @@
+services:
+  nifi:
+    image: apache/nifi:1.28.0
+    container_name: nifi
+    hostname: nifi
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      NIFI_WEB_HTTP_PORT: 8080
+      NIFI_SENSITIVE_PROPS_KEY: "change-me-please-32-chars-min"
+      NIFI_UID: "1000"
+      NIFI_GID: "1000"
+      NIFI_WEB_HTTP_HOST: "0.0.0.0"
+      NIFI_JVM_HEAP_INIT: "512m"
+      NIFI_JVM_HEAP_MAX: "1g"
+    volumes:
+      - nifi_flowfile:/opt/nifi/nifi-current/flowfile_repository
+      - nifi_content:/opt/nifi/nifi-current/content_repository
+      - nifi_data:/opt/nifi/nifi-current/data
+      - ./certs:/opt/nifi/certs:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "bash -c '</dev/tcp/localhost/8080'" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  nifi_flowfile:
+  nifi_content:
+  nifi_data:
